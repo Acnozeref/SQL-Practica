@@ -1,79 +1,86 @@
-```sql
-/*
-==================================================
-TEMA 12: AS (ALIAS)
-==================================================
 
-DESCRIPCIÓN:
-AS permite asignar nombres temporales (alias) a
-columnas y tablas dentro de una consulta SQL.
+/* ==================================================
+   TEMA 12: ALIAS (AS)
+   ==================================================
 
-Los alias facilitan la lectura de los resultados
-y permiten utilizar nombres más descriptivos.
+   Descripción:
+   AS permite asignar nombres temporales a columnas
+   y tablas dentro de una consulta SQL.
 
-SINTAXIS:
+   Sintaxis:
 
--- Alias en columnas
-SELECT columna AS nuevo_nombre
-FROM tabla;
+   Alias de columna:
+   SELECT columna AS nuevo_nombre
+   FROM tabla;
 
--- Alias en tablas
-SELECT alias.columna
-FROM tabla AS alias;
+   Alias de tabla:
+   SELECT alias.columna
+   FROM tabla AS alias;
 
-OBJETIVO:
-Aprender a utilizar AS para renombrar columnas,
-resultados de funciones y tablas temporalmente.
+   Objetivo:
+   Mejorar la legibilidad de las consultas,
+   simplificar referencias y personalizar
+   los nombres de las columnas en los resultados.
+
+   ================================================== */
 
 
-==================================================
-1. ALIAS EN COLUMNAS
-==================================================
+/* ================================================
+   1. ALIAS DE COLUMNA
+   ================================================
 
-Permite cambiar el nombre que aparece en el
-encabezado de una columna en los resultados.
+   Permite asignar un nombre temporal a una columna
+   en el resultado de una consulta.
 
+   Ejemplo:
+   Mostrar el nombre de los empleados bajo el alias
+   empleado.
 */
 
 SELECT nombre AS empleado
 FROM empleados;
 
 
-/*
-==================================================
-2. ALIAS EN VARIAS COLUMNAS
-==================================================
+/* ================================================
+   2. ALIAS DE COLUMNA CON VARIAS COLUMNAS
+   ================================================
 
-Se pueden asignar alias a diferentes columnas
-dentro de una misma consulta.
+   Podemos asignar alias a diferentes columnas
+   dentro de una misma consulta.
+
+   Ejemplo:
+   Mostrar nombre y salario con nombres diferentes.
 */
 
 SELECT nombre, salario AS sueldo
 FROM empleados;
 
 
-/*
-==================================================
-3. ALIAS EN FUNCIONES DE AGREGACIÓN
-==================================================
+/* ================================================
+   3. ALIAS CON FUNCIONES DE AGREGACIÓN
+   ================================================
 
-AS permite asignar nombres descriptivos a los
-resultados de funciones como COUNT, SUM, AVG,
-MAX y MIN.
+   Podemos utilizar alias para asignar nombres
+   descriptivos a los resultados de funciones
+   de agregación.
+
+   Ejemplo:
+   Calcular el salario promedio.
 */
 
 SELECT AVG(salario) AS promedio_salarial
 FROM empleados;
 
 
-/*
-==================================================
-4. ALIAS CON GROUP BY
-==================================================
+/* ================================================
+   4. ALIAS CON GROUP BY
+   ================================================
 
-Los alias permiten identificar mejor los
-resultados de las agrupaciones y funciones
-de agregación.
+   Los alias permiten identificar fácilmente
+   los resultados de consultas agrupadas.
+
+   Ejemplo:
+   Calcular la nómina total por puesto.
 */
 
 SELECT puesto, SUM(salario) AS nomina_total
@@ -81,48 +88,32 @@ FROM empleados
 GROUP BY puesto;
 
 
-/*
-==================================================
-5. ALIAS EN TABLAS
-==================================================
+/* ================================================
+   5. ALIAS DE TABLA
+   ================================================
 
-Permite asignar un nombre corto a una tabla
-para referenciar sus columnas.
+   Permite asignar un nombre temporal a una tabla
+   para simplificar la referencia a sus columnas.
 
-Es especialmente útil cuando se trabaja con
-consultas que utilizan varias tablas.
+   Ejemplo:
+   Utilizar e como alias de empleados.
 */
 
 SELECT e.nombre, e.edad
 FROM empleados AS e;
 
 
-/*
-==================================================
-CONSIDERACIONES IMPORTANTES
-==================================================
+/* ================================================
+   6. CONSIDERACIONES IMPORTANTES
+   ================================================
 
-1. AS es opcional en PostgreSQL.
+   - AS permite crear alias temporales.
+   - Los alias no modifican los nombres originales.
+   - Pueden utilizarse en columnas y tablas.
+   - Los alias de tablas simplifican las consultas.
+   - AS es opcional en la sintaxis de alias.
+   - Los alias de columna pueden utilizarse para
+     mejorar la presentación de los resultados.
 
-   Ejemplo:
-   SELECT nombre empleado
-   FROM empleados;
+   ================================================== */
 
-2. Los alias de columnas solo modifican el
-   nombre mostrado en los resultados.
-   No modifican la estructura de la tabla.
-
-3. Los alias de tablas permiten abreviar el
-   nombre de una tabla dentro de la consulta.
-
-4. Los alias sin comillas dobles se convierten
-   a minúsculas en PostgreSQL.
-
-5. Los alias pueden utilizarse junto con
-   funciones de agregación y GROUP BY.
-
-==================================================
-FIN DEL TEMA 12: AS
-==================================================
-*/
-```
