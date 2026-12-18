@@ -34,3 +34,11 @@ VALUES
 (18, 'Diego', 22, 'Soporte', 15000.00),
 (19, 'Elena', 36, 'Contadora', 28500.00),
 (20, 'Raul', 28, 'Diseñador', 22000.00);
+
+-- Llegando al tema 14 14_NULL_NOTNULL
+-- Insertar el siguiente comando
+
+INSERT INTO empleados (id, nombre, edad, puesto, salario)
+VALUES
+(21, 'Roberto', 29, 'Soporte', NULL),
+(22, 'Sofia', 24, NULL, 16000);
